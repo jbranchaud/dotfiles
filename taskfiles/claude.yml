@@ -4,6 +4,20 @@ version: '3'
 silent: true
 
 tasks:
+  install:
+    desc: Installs Claude Code via the native installer
+    summary: |
+      Installs Claude Code via the native installer
+
+      Installs to ~/.local/bin/claude. Skipped if already installed; the
+      native install keeps itself up to date.
+    status:
+      - test -x "$HOME/.local/bin/claude"
+    cmds:
+      - cmd: |
+          set -o pipefail
+          curl -fsSL https://claude.ai/install.sh | bash
+
   sync:
     desc: Configures Claude Code hooks in ~/.claude/settings.json
     summary: |
