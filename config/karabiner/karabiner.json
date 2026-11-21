@@ -1,0 +1,57 @@
+{
+  "profiles": [
+    {
+      "complex_modifications": {
+        "rules": [
+          {
+            "description": "Ctrl-N → Down / Ctrl-P → Up (all apps)",
+            "manipulators": [
+              {
+                "from": {
+                  "key_code": "n",
+                  "modifiers": { "mandatory": ["control"] }
+                },
+                "to": [{ "key_code": "down_arrow" }],
+                "type": "basic"
+              },
+              {
+                "from": {
+                  "key_code": "p",
+                  "modifiers": { "mandatory": ["control"] }
+                },
+                "to": [{ "key_code": "up_arrow" }],
+                "type": "basic"
+              }
+            ]
+          },
+          {
+            "description": "Ctrl-Cmd-S → Toggle sidebar (ChatGPT and Claude Desktop)",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "s",
+                  "modifiers": { "mandatory": ["control", "command"] }
+                },
+                "to": [{ "key_code": "b", "modifiers": ["left_command"] }],
+                "conditions": [
+                  {
+                    "type": "frontmost_application_if",
+                    "bundle_identifiers": [
+                      "^com\\.openai\\.codex$",
+                      "^com\\.openai\\.chat$",
+                      "^com\\.anthropic\\.claudefordesktop$"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "name": "Default profile",
+      "selected": true,
+      "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+    }
+  ]
+}

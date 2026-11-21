@@ -35,7 +35,9 @@ focus_pane_up = ""
 goto = "prefix+shift+w"
 navigate_workspace_down = "j"
 navigate_workspace_up = "k"
+next_tab = "prefix+right"
 next_workspace = "ctrl+]"
+previous_tab = "prefix+left"
 previous_workspace = "ctrl+["
 reload_config = "prefix+shift+r"
 rename_pane = "prefix+<"
@@ -57,6 +59,12 @@ key = "prefix+shift+j"
 type = "plugin_action"
 command = "dotfiles.command-palette.open-agent-picker"
 description = "jump to agent"
+
+[[keys.command]]
+key = "prefix+p"
+type = "plugin_action"
+command = "dotfiles.command-palette.open-project-picker"
+description = "open Project agent"
 
 [[keys.command]]
 key = "prefix+shift+p"

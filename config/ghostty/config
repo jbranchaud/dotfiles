@@ -35,8 +35,8 @@ custom-shader-animation = true
 # open new tab
 keybind = super+shift+t=text:\x1ac
 # navigate tabs
-keybind = super+shift+[=text:\x1ap
-keybind = super+shift+]=text:\x1an
+keybind = super+shift+[=text:\x1a\x1b[D
+keybind = super+shift+]=text:\x1a\x1b[C
 # navigate herdr spaces (CSI u encoded ctrl+[ / ctrl+])
 keybind = super+[=csi:91;5u
 keybind = super+]=csi:93;5u
@@ -55,8 +55,10 @@ keybind = super+digit_9=text:\x1a9
 # add quick terminal shortcut cmd+single quote
 keybind = global:super+'=toggle_quick_terminal
 
+# Project agents
+keybind = super+p=text:\x1ap
 # command palette
-keybind = super+p=text:\x1aP
+keybind = super+shift+p=text:\x1aP
 # GitHub pull requests (large Herdr popup with preview)
 keybind = super+g=text:\x1ag
 

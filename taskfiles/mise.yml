@@ -14,6 +14,8 @@ tasks:
         './config/mise/mise.lock' \
         './config/mise/mise.extra.lock' \
         './config/mise/mise.pdq.lock' \
+        './.mise/locks/' \
+        './config/mise/.mise/locks/' \
         './config/mise/locks/'
 
       if [[ -z "$(git status --porcelain -- "$@")" ]]; then
