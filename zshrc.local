@@ -64,3 +64,6 @@ fco_preview() {
   ) || return
   git checkout $(awk '{print $2}' <<<"$target")
 }
+
+# untracked secrets (not in dotfiles repo)
+[[ -f ~/.zsh_secrets ]] && source ~/.zsh_secrets
