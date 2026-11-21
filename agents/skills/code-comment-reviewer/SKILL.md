@@ -96,9 +96,10 @@ it's trivial and clearly safe.
 ## Verify
 
 After applying edits, check for leftover blank-line runs or emptied blocks, then
-run the project's linter/formatter on touched files if one is configured (check
-CLAUDE.md/AGENTS.md, e.g. `standardrb --fix`, `mix format`, `prettier`). Report
-failures; don't silence them.
+run the project's linter/formatter on touched files (check CLAUDE.md/AGENTS.md,
+e.g. `standardrb --fix`, `mix format`, `prettier`). Only run a tool when the
+project documents it or a config file for it exists; never fetch tools ad hoc
+(`npx`, `bunx`, `pipx run`). Report failures; don't silence them.
 
 ## Output
 
