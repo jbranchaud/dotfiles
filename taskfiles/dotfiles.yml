@@ -271,6 +271,10 @@ tasks:
           repo_skills="$(realpath ./agents/skills)"
           local_skills="$HOME/.local/share/dotfiles/skills"
           skill_dests="$HOME/.agents/skills $HOME/.claude/skills"
+          # Secondary Claude config used by bin/claude-desktop-fsp
+          if [ -d "$HOME/.claude-fsp" ]; then
+            skill_dests="$skill_dests $HOME/.claude-fsp/skills"
+          fi
           generated_skills='lnr|lnr|lnr|skill|-|SKILL.md
           hwt|hwt|hwt|skill|-|SKILL.md
           hwt|hwt|hwt|skill|config|references/config.md
@@ -386,6 +390,9 @@ tasks:
           ensure_skill_dir "$HOME/.agents" "$repo_agents"
           ensure_skill_dir "$HOME/.agents/skills" ""
           ensure_skill_dir "$HOME/.claude/skills" "$repo_skills"
+          if [ -d "$HOME/.claude-fsp" ]; then
+            ensure_skill_dir "$HOME/.claude-fsp/skills" ""
+          fi
           if [ "{{.GENERATE_CLI_SKILLS}}" = 'true' ]; then
             generate_cli_skills
           fi
