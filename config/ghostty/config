@@ -29,6 +29,8 @@ macos-titlebar-proxy-icon = hidden
 
 # enable cursor animation
 custom-shader = "~/.config/ghostty/shaders/cursor.glsl"
+# dim + desaturate window when unfocused
+custom-shader = "~/.config/ghostty/shaders/unfocused-dim.glsl"
 custom-shader-animation = true
 
 #### KEYBINDS
