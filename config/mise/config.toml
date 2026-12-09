@@ -78,7 +78,7 @@ lazygit = "latest"                          # Git TUI
 lima = "latest"                             # linux virtual machines for macOS (used by colima)
 lsd = "latest"                              # ls with icons and colors, like `exa` but with more features
 lua-language-server = "latest"              # Lua Language Server
-node = "26"                                 # node javascript runtime
+node = "26.13.1"                            # node javascript runtime
 pi = "latest"                               # customizable ai agent
 "aqua:jdx/pitchfork" = "latest"             # run multiple commands in parallel, with a nice UI
 python = "3.14"                             # Python programming language (3.15 blocked: pyyaml has no cp315 wheels)
@@ -112,6 +112,7 @@ zoxide = "latest"                           # a modern version of autojump
 "npm:chrome-devtools-mcp" = "latest"
 "github:dkarter/ink" = "latest"
 "npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }
+hk = { version = "2.13.0", workflow = "release.yml" }
 
 # Like lolcat, but written in Rust and with more features.
 # Upstream only publishes binaries for these OS/architecture combinations.
@@ -148,13 +149,13 @@ experimental = true
 disable_backends = ["asdf"]
 # use bun instead of npm when using npm:<package>
 npm.bun = true
+
+# use aube instead of npm when using npm:<package>
+npm.package_manager = "aube"
 idiomatic_version_file_enable_tools = ["ruby"]
 
 # use pre-compiled binaries (since compiling ruby is slow as hell)
 ruby.compile = false
-
-# use aube instead of npm when using npm:<package>
-npm.package_manager = "aube"
 
 # get pre-compiled binaries for rust tools via cargo-binstall (instead of compiling from source)
 cargo.binstall = true
