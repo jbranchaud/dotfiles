@@ -171,3 +171,5 @@
   path = ~/.gitconfig.local
 [log]
 	date = rfc-local
+[credential "https://git.heroku.com"]
+	helper = !heroku git:credentials
