@@ -22,7 +22,8 @@
     "scrollbar": true,
     "thinking": "hide",
     "image_preview": true,
-    "verbosity": "medium"
+    "verbosity": "medium",
+    "markdown": "rendered"
   },
   "animations": true,
   "tabs": {
@@ -35,6 +36,7 @@
   },
   "prompt": {
     "paste": "full",
-    "image_preview": true
+    "image_preview": true,
+    "editor": true
   }
 }

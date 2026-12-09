@@ -3,53 +3,53 @@
 lockfile_version = 2
 
 [[tools.argocd]]
-version = "3.6.1"
+version = "3.6.4"
 backend = "aqua:argoproj/argo-cd"
 specifiers = ["latest"]
 
 [tools.argocd."platforms.linux-arm64"]
-checksum = "sha256:6636e9183de7dba666b673a417986e7ff54dbadd948b2f9f6c83bcf7d33ebb94"
+checksum = "sha256:805dc42b103d5cd5d065d7740d106c04a0bc1f29b14b3413236068a6107ee7fb"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.1/argocd-linux-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/709772974"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308660"
 
 [tools.argocd."platforms.linux-arm64-musl"]
-checksum = "sha256:6636e9183de7dba666b673a417986e7ff54dbadd948b2f9f6c83bcf7d33ebb94"
+checksum = "sha256:805dc42b103d5cd5d065d7740d106c04a0bc1f29b14b3413236068a6107ee7fb"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.1/argocd-linux-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/709772974"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308660"
 
 [tools.argocd."platforms.linux-x64"]
-checksum = "sha256:46d2fc941071f0a0c36326a67a431d34b1479e1a24737f7b367abc93968beadc"
+checksum = "sha256:918edd91b3e2d5444fc0c682336707cf3fd9eca73bb80a95b890a46494ebef7c"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.1/argocd-linux-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/709772491"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820309226"
 
 [tools.argocd."platforms.linux-x64-musl"]
-checksum = "sha256:46d2fc941071f0a0c36326a67a431d34b1479e1a24737f7b367abc93968beadc"
+checksum = "sha256:918edd91b3e2d5444fc0c682336707cf3fd9eca73bb80a95b890a46494ebef7c"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.1/argocd-linux-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/709772491"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820309226"
 
 [tools.argocd."platforms.macos-arm64"]
-checksum = "sha256:2e4a88082bfcb25dd56369ed9fe807d941ce1d916efb5a080eea6ac00347dfdf"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.1/argocd-darwin-arm64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/709773168"
+checksum = "sha256:775f85e403a5081f1b78d4e46970d40e61a5566255aba201634a1ad86ce921e0"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-darwin-arm64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308663"
 
 [tools.argocd."platforms.macos-x64"]
-checksum = "sha256:d692139261045daee54bf5f23e7ce9c2051ebd1abc90106cccc8c0468e565f86"
+checksum = "sha256:fb3fb88f245b08bb08881fdfe44c94baad2397a671e8812cdb9c5dea119aad2a"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.1/argocd-darwin-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/709772492"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-darwin-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820308667"
 
 [tools.argocd."platforms.windows-x64"]
-checksum = "sha256:1f7927f52bc634e6593b1b0aaf38c4ca06ac2ead4e72cebb8111292f6f2e9378"
+checksum = "sha256:e9d7b1177aae4f15debcebaeb6b0d9f089d8cb2f70fbf3ef63260f6d48bbc30a"
 checksum_source = "mise-versions"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.1/argocd-windows-amd64.exe"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/709773035"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-windows-amd64.exe"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820309218"
 
 [[tools."cargo:du-dust"]]
-version = "1.2.7"
+version = "1.2.8"
 backend = "cargo:du-dust"
 specifiers = ["latest"]
 
@@ -193,6 +193,10 @@ url_api = "https://api.github.com/repos/bgreenwell/lstr/releases/assets/47610221
 version = "0.2.7"
 backend = "github:dkarter/pdf-redact"
 specifiers = ["latest"]
+unsupported_platforms = [
+    "linux-arm64",
+    "linux-arm64-musl",
+]
 
 [tools."github:dkarter/pdf-redact"."platforms.linux-x64"]
 checksum = "sha256:dd88c665dc75704fb595a3e135f881cea81384e15bbca0bdb0a857d451f72a40"
@@ -223,6 +227,7 @@ url_api = "https://api.github.com/repos/dkarter/pdf-redact/releases/assets/35294
 version = "0.2.2"
 backend = "github:dkarter/vstui"
 specifiers = ["latest"]
+unsupported_platforms = ["macos-x64"]
 
 [tools."github:dkarter/vstui"."platforms.linux-arm64"]
 checksum = "sha256:2285382e013a1ddcff967a634bac74c6a618c31acbe345a52fd00b52a0c83638"
@@ -307,44 +312,51 @@ url = "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe"
 url_api = "https://api.github.com/repos/ip7z/7zip/releases/assets/720544254"
 
 [[tools."github:kdash-rs/kdash"]]
-version = "2.1.1"
+version = "2.1.2"
 backend = "github:kdash-rs/kdash"
 specifiers = ["latest"]
 
 [tools."github:kdash-rs/kdash"."platforms.linux-arm64"]
-checksum = "sha256:97507163287b0de2e246624a4f6dba2fc79290d2b003c9c711d2c73343a2f3d6"
-url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.1/kdash-linux.tar.gz"
-url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/486297733"
+checksum = "sha256:bb30231367c8909aa4165f0bdec007a01a78a7e284fa3793ed9a4f85526b029c"
+checksum_source = "mise-versions"
+url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.2/kdash-linux.tar.gz"
+url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/813068778"
 
 [tools."github:kdash-rs/kdash"."platforms.linux-arm64-musl"]
-checksum = "sha256:55b32d7d953ff40f3dc6ff8425bd95391fa6d2c3e935950457bc033201e5c9f4"
-url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.1/kdash-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/486298701"
+checksum = "sha256:bae0b300c61ac5a1b70745d970a95156963b82dff76d3ce65d960ea96268953d"
+checksum_source = "mise-versions"
+url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.2/kdash-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/813081295"
 
 [tools."github:kdash-rs/kdash"."platforms.linux-x64"]
-checksum = "sha256:97507163287b0de2e246624a4f6dba2fc79290d2b003c9c711d2c73343a2f3d6"
-url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.1/kdash-linux.tar.gz"
-url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/486297733"
+checksum = "sha256:bb30231367c8909aa4165f0bdec007a01a78a7e284fa3793ed9a4f85526b029c"
+checksum_source = "mise-versions"
+url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.2/kdash-linux.tar.gz"
+url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/813068778"
 
 [tools."github:kdash-rs/kdash"."platforms.linux-x64-musl"]
-checksum = "sha256:55b32d7d953ff40f3dc6ff8425bd95391fa6d2c3e935950457bc033201e5c9f4"
-url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.1/kdash-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/486298701"
+checksum = "sha256:bae0b300c61ac5a1b70745d970a95156963b82dff76d3ce65d960ea96268953d"
+checksum_source = "mise-versions"
+url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.2/kdash-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/813081295"
 
 [tools."github:kdash-rs/kdash"."platforms.macos-arm64"]
-checksum = "sha256:9090a94d6fdd31c1142238330aa9a175fa5e3020706d5ed503ba32e9e8a15abf"
-url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.1/kdash-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/486294789"
+checksum = "sha256:6b0aa17820d45bbe2d35d02236166e60189c3da007015df27eeaff8392334506"
+checksum_source = "mise-versions"
+url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.2/kdash-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/813072403"
 
 [tools."github:kdash-rs/kdash"."platforms.macos-x64"]
-checksum = "sha256:41592507b6c6373ab0cfe6ce337dc00d087937c2b7ad691a378442c4067386e9"
-url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.1/kdash-macos.tar.gz"
-url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/486300767"
+checksum = "sha256:c9eec8df6a25f4a1b28de9a06b42e1f617d313e0521c6cac2e87727ac131154d"
+checksum_source = "mise-versions"
+url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.2/kdash-macos.tar.gz"
+url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/813065871"
 
 [tools."github:kdash-rs/kdash"."platforms.windows-x64"]
-checksum = "sha256:0a67aa5658c10117918b5782a4563d2f1ed9466165d889e1541a31461abb1291"
-url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.1/kdash-windows.tar.gz"
-url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/486304447"
+checksum = "sha256:8a847a8f581697129bee102acbb55582a8f8bcf14a4fd4d52e962f41df0aaab3"
+checksum_source = "mise-versions"
+url = "https://github.com/kdash-rs/kdash/releases/download/v2.1.2/kdash-windows.tar.gz"
+url_api = "https://api.github.com/repos/kdash-rs/kdash/releases/assets/813082842"
 
 [[tools."github:mr-karan/doggo"]]
 version = "1.4.2"
@@ -433,44 +445,50 @@ url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x
 url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729111223"
 
 [[tools."github:preiter93/wireman"]]
-version = "0.3.8"
+version = "0.5.0"
 backend = "github:preiter93/wireman"
 specifiers = ["latest"]
 
 [tools."github:preiter93/wireman"."platforms.linux-arm64"]
-checksum = "sha256:1fcd9318d6f4209eab98e179bfa53d7c07e0013624b57455893716242b757749"
-url = "https://github.com/preiter93/wireman/releases/download/v0.3.8/wireman-0.3.8-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/481590478"
+checksum = "sha256:172ca27a84f4a2276597255789f68507c5054cf867f06d7bbe372ee217761f4e"
+checksum_source = "mise-versions"
+url = "https://github.com/preiter93/wireman/releases/download/v0.5.0/wireman-0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/841550236"
 
 [tools."github:preiter93/wireman"."platforms.linux-arm64-musl"]
-checksum = "sha256:1fcd9318d6f4209eab98e179bfa53d7c07e0013624b57455893716242b757749"
-url = "https://github.com/preiter93/wireman/releases/download/v0.3.8/wireman-0.3.8-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/481590478"
+checksum = "sha256:172ca27a84f4a2276597255789f68507c5054cf867f06d7bbe372ee217761f4e"
+checksum_source = "mise-versions"
+url = "https://github.com/preiter93/wireman/releases/download/v0.5.0/wireman-0.5.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/841550236"
 
 [tools."github:preiter93/wireman"."platforms.linux-x64"]
-checksum = "sha256:481fed0ad0af4d7a328817bcd3de0c96fb29776361f79cd6e7440179e18cea12"
-url = "https://github.com/preiter93/wireman/releases/download/v0.3.8/wireman-0.3.8-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/481590748"
+checksum = "sha256:a0b9a41549b8f2c886a65aedcefacaa2f81453e0665114215e8b9ea11154ee3a"
+checksum_source = "mise-versions"
+url = "https://github.com/preiter93/wireman/releases/download/v0.5.0/wireman-0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/841551667"
 
 [tools."github:preiter93/wireman"."platforms.linux-x64-musl"]
-checksum = "sha256:481fed0ad0af4d7a328817bcd3de0c96fb29776361f79cd6e7440179e18cea12"
-url = "https://github.com/preiter93/wireman/releases/download/v0.3.8/wireman-0.3.8-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/481590748"
+checksum = "sha256:a0b9a41549b8f2c886a65aedcefacaa2f81453e0665114215e8b9ea11154ee3a"
+checksum_source = "mise-versions"
+url = "https://github.com/preiter93/wireman/releases/download/v0.5.0/wireman-0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/841551667"
 
 [tools."github:preiter93/wireman"."platforms.macos-arm64"]
-checksum = "sha256:8e7866ad05fe7445c31e279f012e14fcaa668da781842eae88f1a7bf473834d2"
-url = "https://github.com/preiter93/wireman/releases/download/v0.3.8/wireman-0.3.8-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/481589769"
+checksum = "sha256:fb730558424ba6fb7386d62f2fafc59a94bd2fd43da453f81bbc320071b96d19"
+url = "https://github.com/preiter93/wireman/releases/download/v0.5.0/wireman-0.5.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/841553648"
 
 [tools."github:preiter93/wireman"."platforms.macos-x64"]
-checksum = "sha256:a7601849f125e3f3a98e70c4fc45dbc61ecfe4452160f6b5eee2c99c70c3d53c"
-url = "https://github.com/preiter93/wireman/releases/download/v0.3.8/wireman-0.3.8-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/481590395"
+checksum = "sha256:24ddfcda7b9796f5512faad49155ffbd144b0470a095ea165cddd36664a5aa1a"
+checksum_source = "mise-versions"
+url = "https://github.com/preiter93/wireman/releases/download/v0.5.0/wireman-0.5.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/841552515"
 
 [tools."github:preiter93/wireman"."platforms.windows-x64"]
-checksum = "sha256:94033cb08c1c605e22bf20aee05e8d365489b7cc51473155a7965daf795705b7"
-url = "https://github.com/preiter93/wireman/releases/download/v0.3.8/wireman-0.3.8-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/481591576"
+checksum = "sha256:e0b33d93c46e035ea9a72dbfa58add9a4839f0e4530092afd7ef083ad1fe368d"
+checksum_source = "mise-versions"
+url = "https://github.com/preiter93/wireman/releases/download/v0.5.0/wireman-0.5.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/preiter93/wireman/releases/assets/841557284"
 
 [[tools."github:sharkdp/hyperfine"]]
 version = "2.0.0"
@@ -553,70 +571,70 @@ url = "https://github.com/sibprogrammer/xq/releases/download/v1.5.1/xq_1.5.1_win
 url_api = "https://api.github.com/repos/sibprogrammer/xq/releases/assets/526299409"
 
 [[tools.helm]]
-version = "4.3.2"
+version = "4.3.3"
 backend = "aqua:helm/helm"
 specifiers = ["latest"]
 
 [tools.helm."platforms.linux-arm64"]
-checksum = "sha256:df31cb61680ef728f82c770e5280dd565617bee6b039d37e85c677288be4bbb0"
-url = "https://get.helm.sh/helm-v4.3.2-linux-arm64.tar.gz"
+checksum = "sha256:4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637"
+url = "https://get.helm.sh/helm-v4.3.3-linux-arm64.tar.gz"
 
 [tools.helm."platforms.linux-arm64-musl"]
-checksum = "sha256:df31cb61680ef728f82c770e5280dd565617bee6b039d37e85c677288be4bbb0"
-url = "https://get.helm.sh/helm-v4.3.2-linux-arm64.tar.gz"
+checksum = "sha256:4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637"
+url = "https://get.helm.sh/helm-v4.3.3-linux-arm64.tar.gz"
 
 [tools.helm."platforms.linux-x64"]
-checksum = "sha256:d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983"
-url = "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz"
+checksum = "sha256:6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+url = "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
 
 [tools.helm."platforms.linux-x64-musl"]
-checksum = "sha256:d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983"
-url = "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz"
+checksum = "sha256:6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+url = "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
 
 [tools.helm."platforms.macos-arm64"]
-checksum = "sha256:6f3421de3a8cc2ac578c8cfb33b8edde290dde2871bc1bab12e24f2e5caeaa90"
-url = "https://get.helm.sh/helm-v4.3.2-darwin-arm64.tar.gz"
+checksum = "sha256:f9159afca8952e25e7fd4f9b74b07cb402b11a6c38c5366f930cfd2ef27f5462"
+url = "https://get.helm.sh/helm-v4.3.3-darwin-arm64.tar.gz"
 
 [tools.helm."platforms.macos-x64"]
-checksum = "sha256:9e0068e9ae18c441d27388190ee7f53ae65eba44bfe910b40bdac44c4b51fa71"
-url = "https://get.helm.sh/helm-v4.3.2-darwin-amd64.tar.gz"
+checksum = "sha256:5507653dc84c6df03802241446486777b421737ea15cf16f5bc59db8b31244fe"
+url = "https://get.helm.sh/helm-v4.3.3-darwin-amd64.tar.gz"
 
 [tools.helm."platforms.windows-x64"]
-checksum = "sha256:03af0db72f7ba1108065365a21e2a9e581a6fdf9fd8191156373e17aab75e4dc"
-url = "https://get.helm.sh/helm-v4.3.2-windows-amd64.tar.gz"
+checksum = "sha256:b2cba65f8ec3de4f35ce499a1ea09774568cf8bca1b61569ef52bc67c5b8f011"
+url = "https://get.helm.sh/helm-v4.3.3-windows-amd64.tar.gz"
 
 [[tools.kubectl]]
-version = "1.37.2"
+version = "1.37.3"
 backend = "aqua:kubernetes/kubernetes/kubectl"
 specifiers = ["latest"]
 
 [tools.kubectl."platforms.linux-arm64"]
-checksum = "sha256:fcc16f63186659d9722014b7e02d5fdd2d4e669cb8c0ab66365d7d3b8ba03509"
-url = "https://dl.k8s.io/v1.37.2/bin/linux/arm64/kubectl"
+checksum = "sha256:da160b41491cc5c5e575d78bb665810fb900f70fad666d834094b24ec56d304f"
+url = "https://dl.k8s.io/v1.37.3/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-arm64-musl"]
-checksum = "sha256:fcc16f63186659d9722014b7e02d5fdd2d4e669cb8c0ab66365d7d3b8ba03509"
-url = "https://dl.k8s.io/v1.37.2/bin/linux/arm64/kubectl"
+checksum = "sha256:da160b41491cc5c5e575d78bb665810fb900f70fad666d834094b24ec56d304f"
+url = "https://dl.k8s.io/v1.37.3/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-x64"]
-checksum = "sha256:c04487523e7aa7d1493f7808174c899db93d7a9cf57531420cd76b9bd415f8f4"
-url = "https://dl.k8s.io/v1.37.2/bin/linux/amd64/kubectl"
+checksum = "sha256:9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c"
+url = "https://dl.k8s.io/v1.37.3/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.linux-x64-musl"]
-checksum = "sha256:c04487523e7aa7d1493f7808174c899db93d7a9cf57531420cd76b9bd415f8f4"
-url = "https://dl.k8s.io/v1.37.2/bin/linux/amd64/kubectl"
+checksum = "sha256:9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c"
+url = "https://dl.k8s.io/v1.37.3/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.macos-arm64"]
-checksum = "sha256:55701af0d51815ee335f240e48acf0959c3c23017ed3fa816e880c4a92bae581"
-url = "https://dl.k8s.io/v1.37.2/bin/darwin/arm64/kubectl"
+checksum = "sha256:7ac1234e7731e902e5ab2153e2ed29bbe7abddd7b0be5ffd94afb7df47da8f27"
+url = "https://dl.k8s.io/v1.37.3/bin/darwin/arm64/kubectl"
 
 [tools.kubectl."platforms.macos-x64"]
-checksum = "sha256:88379aff5c8111de6be0a394adffba2819e44cde269f3ab23cef76de1a48eaa8"
-url = "https://dl.k8s.io/v1.37.2/bin/darwin/amd64/kubectl"
+checksum = "sha256:82db1bc2b466e9f46ed36d609d8c10523a425664e6e648a666df252b9502fe9e"
+url = "https://dl.k8s.io/v1.37.3/bin/darwin/amd64/kubectl"
 
 [tools.kubectl."platforms.windows-x64"]
-checksum = "sha256:1691938f7de0e931969f9968c3601cf32d6b0d573573afb4ce471f3d28f51984"
-url = "https://dl.k8s.io/v1.37.2/bin/windows/amd64/kubectl.exe"
+checksum = "sha256:98ee2ce86421b2e2ff24b4d3c081883487694371b8ca2e40e125f413677a5337"
+url = "https://dl.k8s.io/v1.37.3/bin/windows/amd64/kubectl.exe"
 
 [[tools.lazydocker]]
 version = "0.25.2"
@@ -659,86 +677,87 @@ url = "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/laz
 url_api = "https://api.github.com/repos/jesseduffield/lazydocker/releases/assets/399711571"
 
 [[tools."npm:rea-agents"]]
-version = "6.9.0"
-aube = { path = "locks/mise.extra/npm-rea-agents/6.9.0", digest = "sha256:64cac0acdf19be03c56883b76f1f55be7f98ae5c16ff2366673084274d8b5fb3" }
+version = "7.0.0"
+aube = { path = "locks/mise.extra/npm-rea-agents/7.0.0", digest = "sha256:cdd13a25fe58a79b68619eb17793211e5aaa7689efe68428a91ca3641302051e" }
 backend = "npm:rea-agents"
 specifiers = ["latest"]
 
 [[tools.opentofu]]
-version = "1.13.9"
+version = "1.13.11"
 backend = "aqua:opentofu/opentofu"
 specifiers = ["latest"]
 
 [tools.opentofu."platforms.linux-arm64"]
-checksum = "sha256:5dc196dde75b667e4806d358310ec96742774cd0993c54c1237efee5644b69b8"
+checksum = "sha256:f161e2190a1b1c743748bc73acb2a0d9f139e01334d10fbf5213ced0cf7484aa"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.9/tofu_1.13.9_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/714326765"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177090"
 
 [tools.opentofu."platforms.linux-arm64-musl"]
-checksum = "sha256:5dc196dde75b667e4806d358310ec96742774cd0993c54c1237efee5644b69b8"
+checksum = "sha256:f161e2190a1b1c743748bc73acb2a0d9f139e01334d10fbf5213ced0cf7484aa"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.9/tofu_1.13.9_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/714326765"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177090"
 
 [tools.opentofu."platforms.linux-x64"]
-checksum = "sha256:b34b327cc1ef07178207b6f2cd1f5276537d3e5b7be316500f6dac50d4c0a857"
+checksum = "sha256:a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79e44"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.9/tofu_1.13.9_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/714326349"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176762"
 
 [tools.opentofu."platforms.linux-x64-musl"]
-checksum = "sha256:b34b327cc1ef07178207b6f2cd1f5276537d3e5b7be316500f6dac50d4c0a857"
+checksum = "sha256:a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79e44"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.9/tofu_1.13.9_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/714326349"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176762"
 
 [tools.opentofu."platforms.macos-arm64"]
-checksum = "sha256:496f4c3064b5c3bff79174b3dae4faaf65a66774eb8e2bf074f895412c5f124f"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.9/tofu_1.13.9_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/714325678"
+checksum = "sha256:c8ee182ccaef2385133724d5267143aa209908f959abfa90be327348f21d9c4e"
+checksum_source = "mise-versions"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176181"
 
 [tools.opentofu."platforms.macos-x64"]
-checksum = "sha256:347e2e5a2cfe2f368829572d308b2e7c1e0486b20a1779090ff06360f7551e4f"
+checksum = "sha256:d0710fc9792e7a5ff5b4d5e04a60c509c0bcb36cb85dbcb7c762e63a8c64597b"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.9/tofu_1.13.9_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/714325682"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176185"
 
 [tools.opentofu."platforms.windows-x64"]
-checksum = "sha256:e0772c2fb51e68b58f8dad47452ae965478b696cfa4c42054b1da5b7538df4ef"
+checksum = "sha256:fdc03676ac0eca055f540a09d219e5bcbf01572cda9aa03649ede388cd8b385d"
 checksum_source = "mise-versions"
-url = "https://github.com/opentofu/opentofu/releases/download/v1.13.9/tofu_1.13.9_windows_amd64.tar.gz"
-url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/714327099"
+url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_windows_amd64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177535"
 
 [[tools.terraform]]
-version = "1.17.2"
+version = "1.17.3"
 backend = "aqua:hashicorp/terraform"
 specifiers = ["latest"]
 
 [tools.terraform."platforms.linux-arm64"]
-checksum = "sha256:858e08c181a76b6b223e8c767a8e983922eebe2d062db949a2de66ce040c368c"
-url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_arm64.zip"
+checksum = "sha256:f776c79bfd8ab9c2ddef36a2a2c27b8b44f9cd0ab56f7e6ce1e39e5884a985db"
+url = "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_arm64.zip"
 
 [tools.terraform."platforms.linux-arm64-musl"]
-checksum = "sha256:858e08c181a76b6b223e8c767a8e983922eebe2d062db949a2de66ce040c368c"
-url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_arm64.zip"
+checksum = "sha256:f776c79bfd8ab9c2ddef36a2a2c27b8b44f9cd0ab56f7e6ce1e39e5884a985db"
+url = "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_arm64.zip"
 
 [tools.terraform."platforms.linux-x64"]
-checksum = "sha256:e6f16b2f0b137ee5729caa8c4e79a3bae4ee261acd198a1fcfa8584a6296605b"
-url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_amd64.zip"
+checksum = "sha256:c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510"
+url = "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip"
 
 [tools.terraform."platforms.linux-x64-musl"]
-checksum = "sha256:e6f16b2f0b137ee5729caa8c4e79a3bae4ee261acd198a1fcfa8584a6296605b"
-url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_amd64.zip"
+checksum = "sha256:c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510"
+url = "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip"
 
 [tools.terraform."platforms.macos-arm64"]
-checksum = "sha256:da0c7ef278a911347862758e7573a5907365e66485c2637cf5c217c5e227992e"
-url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_darwin_arm64.zip"
+checksum = "sha256:1ec818694f4905a016f34daf131ea6e8a058d1c8fb031eca3b63a19d1f22d184"
+url = "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_darwin_arm64.zip"
 
 [tools.terraform."platforms.macos-x64"]
-checksum = "sha256:66b472dcc36cf770d83757ed4d002c476174842c05c68637b40a7e99519cf3e1"
-url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_darwin_amd64.zip"
+checksum = "sha256:f5dc415ff9368b0856f3c97c90191bf4715f9f9cfcbd6e9c9926515cd1f9f2c4"
+url = "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_darwin_amd64.zip"
 
 [tools.terraform."platforms.windows-x64"]
-checksum = "sha256:2244b7a379ea8c4b224a2eab411b7288f41ef36316fca27ae4b51b1cf2a53024"
-url = "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_windows_amd64.zip"
+checksum = "sha256:21755094fca331f6e29c07f8cb43fbf2827416ed35798eea32fcf6dade10b1b9"
+url = "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_windows_amd64.zip"
