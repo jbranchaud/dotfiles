@@ -1,6 +1,6 @@
 -- Don't display the "helpful" message on startup.
 \set QUIET 1
-\pset null '[NULL]'
+\pset null '∅'
 
 -- use pspg as the pager for psql. It is an ncurses like interface for browsing
 -- tabular data https://github.com/okbob/pspg
