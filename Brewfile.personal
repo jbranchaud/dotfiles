@@ -186,6 +186,8 @@ cask 'bitwarden'
 
 # App deployment
 brew "heroku"
+tap "hatchboxio/tap", trusted: true
+cask "hatchboxio/tap/hatchbox"
 
 # CLI Utilities
 brew "ack"
