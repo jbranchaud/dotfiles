@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@opencode/browse": "0.1.5"
+    "@devcontainers/cli": "0.93.0"
   }
 }
