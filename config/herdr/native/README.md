@@ -8,6 +8,32 @@ for the cyan active-pane border.
 Nothing is installed into the TUI's config or plugins. Neovim prefers the
 TUI navigator when both the TUI and native terminal environments are present.
 
+### Glass sidebar
+
+Project badges show initials in the sidebar and the workspace switcher.
+Worktrees sit underneath their project in the sidebar, with the
+expand/collapse chevron at the right of the project row.
+
+Edit [`project-icons.json`](mods/dotfiles-glass/project-icons.json) to give a
+project a one- or two-character `label` (or an emoji), an `icon`, or a
+`#rrggbb` `color` for the tile. Keys match the main Git checkout folder name,
+ignoring case. For spaces outside Git, use the space name.
+
+For a logo, save a transparent PNG or SVG in
+[`project-icons/`](mods/dotfiles-glass/project-icons/) and set `icon` to its
+filename. It replaces the initials and keeps the colored tile:
+
+```json
+{
+  "whittle": { "icon": "whittle-snail.png", "color": "#1f3b2e" }
+}
+```
+
+The open sidebar reloads the JSON when it changes. Commit the JSON and any
+new icons to carry your choices to other machines with the dotfiles.
+
+### Shortcuts
+
 - Copy mode: move with `hjkl`, arrows, `w`/`b`/`e`, `W`/`B`/`E`, `g`/`G`,
   or `0`/`$`. Scroll half a page with `Ctrl+U`/`Ctrl+D` and a full page with
   Page Up/Down or `Ctrl+B`/`Ctrl+F`.
@@ -36,6 +62,8 @@ TUI navigator when both the TUI and native terminal environments are present.
 - `Ctrl+Z`, then `U`: open the focused checkout's pull request, or its GitHub repository.
 - `Cmd+U`: search web links visible in the current tab's terminal panes. Enter opens the selected link.
   Domains without a scheme open over HTTPS.
+- `Cmd+O` or **Open dev directory**: fuzzy-find a folder in `~/dev`, `~/dev/forks`,
+  or `~/dev/learning`. Enter opens it in a space or focuses its existing space.
 - `Cmd+Shift+F`: find existing file paths visible in this tab. Enter opens the file in Neovim,
   including any line or range shown. `Ctrl+A` offers open, copy, and paste actions.
 - `Cmd+Ctrl+S`: show or hide the sidebar, like `Cmd+B`.
@@ -58,14 +86,20 @@ TUI navigator when both the TUI and native terminal environments are present.
   last successful counts for that selection while refreshing.
 - `Cmd+[` / `Cmd+]` select the previous or next workspace.
   `Cmd+Shift+N` opens a new space.
+- `Cmd+L` toggles between the two most recently focused workspaces in Glass,
+  `terminals-focus`, and the Agent Board. To refresh an existing Glass layout
+  after installing this shortcut, toggle `Cmd+Shift+O` twice.
+- `Ctrl+Z`, then `R` or **Rename space** in the command palette opens the
+  rename dialog for the current space. `Shift+F2` also opens it.
 - Use the chevron to fold a space's worktree branches. In the command palette,
   **Focus current space tree** toggles between the current tree and all spaces.
   **Collapse other space trees** (`Cmd+Alt+B`) leaves only the current tree expanded.
-- `Cmd+P` opens the workspace switcher, `Cmd+Alt+P` the agent switcher, and
-  `Cmd+Shift+P` the command palette. Use `Ctrl+N` / `Ctrl+P` or the arrow
+- `Cmd+P` or `Cmd+J` opens the workspace switcher, `Cmd+Alt+P` the agent switcher,
+  and `Cmd+Shift+P` the command palette. Use `Ctrl+N` / `Ctrl+P` or the arrow
   keys in these menus. From a local checkout, **New worktree** and **New agent
   with prompt** use the same prompts as the TUI: choose whether to create or
   use a ticket and fuzzy-find the base branch. The **without ticket** commands
   skip the ticket choice. HWT opens the new native space, and the agent command
   starts the selected agent there with the prompt from Neovim.
-  Pane moves are unavailable in native Herdr.
+- **Move pane to new tab** opens the focused terminal from a split in its own tab
+  in the same workspace. The process keeps running.

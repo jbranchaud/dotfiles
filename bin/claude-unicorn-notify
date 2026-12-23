@@ -3,7 +3,7 @@
 # Claude Code hook: fire unicornleap when a session finishes responding, as a
 # visual "this session needs attention" indicator.
 #
-# Wired into ~/.claude/settings.json by `task claude:sync`.
+# Wired into ~/.claude/settings.json by `mise run claude:sync`.
 #
 # Env overrides:
 #   CLAUDE_UNICORN_SECONDS  animation duration (default: 2)

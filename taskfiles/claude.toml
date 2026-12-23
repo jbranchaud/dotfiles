@@ -1,0 +1,40 @@
+["claude:install"]
+description = "Install Claude Code via the native installer"
+# Installs to ~/.local/bin/claude; the native install keeps itself up to date.
+shell = "bash -eo pipefail -c"
+run = '''
+[ -x "$HOME/.local/bin/claude" ] && exit 0
+curl -fsSL https://claude.ai/install.sh | bash
+'''
+run_windows = []
+
+["claude:sync"]
+description = "Configure Claude Code hooks in ~/.claude/settings.json"
+# Merges dotfiles-managed hooks without clobbering settings Claude Code writes
+# there itself (model, plugins, etc).
+shell = "bash -eu -c"
+run = '''
+settings="$HOME/.claude/settings.json"
+hook_cmd="$(realpath ./bin/claude-unicorn-notify)"
+
+mkdir -p "$HOME/.claude"
+[ -f "$settings" ] || echo '{}' >"$settings"
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+
+mise exec -- jq --arg cmd "$hook_cmd" '
+  .hooks //= {}
+  | .hooks.Stop //= []
+  | .hooks.Stop |= (
+      map(select(any(.hooks[]?; .command | test("claude-unicorn-notify")) | not))
+      + [{matcher: "", hooks: [{type: "command", command: $cmd}]}]
+    )
+' "$settings" >"$tmp"
+
+mv "$tmp" "$settings"
+chmod 600 "$settings"
+
+echo "Configured Claude Code Stop hook: $hook_cmd"
+'''
+run_windows = []

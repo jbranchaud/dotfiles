@@ -75,6 +75,45 @@ function openHere(folder, machine, args = {}) {
   else run('space.new', { ...args, folder, machine: machine ?? '' });
 }
 
+export async function devDirectoryRows() {
+  const root = `${home()}/dev`;
+  // Use the same depth and search roots as the Television dev-dirs channel.
+  const output = await command(
+    'sh',
+    [
+      '-c',
+      'PATH="$PATH:$HOME/.local/share/mise/shims"; export PATH; exec fd "$@"',
+      'fd',
+      '-t',
+      'd',
+      '--max-depth',
+      '1',
+      '-0',
+      '.',
+      root,
+      `${root}/forks`,
+      `${root}/learning`,
+    ],
+    { cwd: home() },
+  );
+  return output
+    .split('\0')
+    .filter(Boolean)
+    .map((path) => {
+      const folder = path.replace(/\/$/, '');
+      return {
+        label: folder.slice(root.length + 1),
+        icon: 'folder',
+        go: async () => {
+          const result = await exec('pwd', ['-P'], { cwd: folder });
+          if (result.code !== 0) throw new Error(result.stderr.trim() || `Could not open ${folder}.`);
+          openHere(result.stdout.replace(/\n$/, ''), null);
+        },
+      };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
 async function worktree(action) {
   const space = activeSpace();
   if (!space) throw new Error('Select a space first.');
@@ -206,6 +245,32 @@ async function checkoutWorktree(selector, review = false) {
   openHere(folder, options.on, review ? { argv: ['tuicr', '--no-update-check', '-r', `${reviewBaseRef}..HEAD`] } : {});
 }
 
+function movePaneToNewTab() {
+  const origin = focused();
+  const allPanes = panes();
+  const pane = allPanes.find((pane) => pane.pane === origin?.pane);
+  if (!pane?.terminal || pane.terminal !== origin.terminal) throw new Error('Focus a terminal pane first.');
+  if (!allPanes.some((other) => other.tab === pane.tab && other.pane !== pane.pane)) {
+    throw new Error('This pane already has its own tab.');
+  }
+
+  const app = appHome();
+  // The helper must finish reattaching the terminal even if the palette closes.
+  return command(
+    'zsh',
+    [
+      `${app}/mods/dotfiles-palette/move-pane.zsh`,
+      app,
+      origin.space,
+      pane.tab,
+      pane.pane,
+      pane.terminal,
+      pane.name ?? '',
+    ],
+    { cwd: home(), timeout: 20_000 },
+  );
+}
+
 const unavailable = (label, reason, icon = 'branch') => ({ label, icon, unavailable: reason });
 const direct = (label, id, args, icon) => ({
   label,
@@ -234,6 +299,7 @@ export function paletteActions() {
   return [
     { label: 'Open Project agent', mode: 'project', icon: 'terminal' },
     { ...direct('New workspace', 'space.new', undefined, 'folder-plus'), preferredKey: 'cmd-shift-n' },
+    { ...direct('Rename space', 'space.rename', undefined, 'square-pen'), preferredKey: 'ctrl-z r' },
     {
       label: 'Reload Herdr config',
       icon: 'settings',
@@ -241,11 +307,7 @@ export function paletteActions() {
     },
     direct('Split pane right', 'pane.split', { direction: 'right' }, 'panel-right'),
     direct('Split pane below', 'pane.split', { direction: 'down' }, 'panel-bottom'),
-    unavailable(
-      'Move pane to new tab',
-      'Native Herdr has no command to move a live pane into another tab.',
-      'terminal',
-    ),
+    { label: 'Move pane to new tab', icon: 'terminal', go: movePaneToNewTab },
     unavailable(
       'Move pane to workspace',
       'Native Herdr has no command to move a live pane into another space.',
@@ -266,14 +328,8 @@ export function paletteActions() {
     {
       label: 'Open dev directory',
       icon: 'folder',
-      input: 'Project folder under ~/dev',
-      go: async (value) => {
-        if (!/^[\w.-]+$/.test(value) || value === '.' || value === '..')
-          throw new Error('Enter a project folder name.');
-        const folder = `${home()}/dev/${value}`;
-        await command('pwd', [], { cwd: folder });
-        openHere(folder, null);
-      },
+      mode: 'dev-directories',
+      binding: 'mod.open:dotfiles-dev-directory-picker',
     },
     { label: 'Open workspace repo', icon: 'folder', go: () => gh(['browse'], checkoutOptions()) },
     {

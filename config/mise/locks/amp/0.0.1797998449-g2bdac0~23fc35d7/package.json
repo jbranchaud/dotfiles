@@ -1,0 +1,12 @@
+{
+  "name": "mise-npm-install",
+  "private": true,
+  "aube": {
+    "allowBuilds": {
+      "@ampcode/cli": true
+    }
+  },
+  "dependencies": {
+    "@ampcode/cli": "0.0.1797998449-g2bdac0"
+  }
+}

@@ -1,0 +1,18 @@
+["brew:sync"]
+description = "Synchronize Homebrew packages"
+alias = "b:sync"
+# Brewfile.personal replaces the main Brewfile; Brewfile.local adds to it.
+run = '''
+[ "$(uname -s)" = Darwin ] || exit 0
+if [ -f Brewfile.personal ]; then
+  echo "Using Brewfile.personal..."
+  brew bundle --file=Brewfile.personal
+else
+  brew bundle
+fi
+if [ -f Brewfile.local ]; then
+  echo "Installing packages from Brewfile.local..."
+  brew bundle --file=Brewfile.local
+fi
+'''
+run_windows = []

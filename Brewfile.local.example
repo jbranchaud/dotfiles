@@ -8,7 +8,7 @@
 # Usage:
 #   cp Brewfile.local.example Brewfile.local
 #   # Edit Brewfile.local with your packages
-#   task brew:sync
+#   mise run brew:sync
 #
 # Example entries:
 # cask 'docker'

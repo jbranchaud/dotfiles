@@ -69,3 +69,6 @@ config/hunk/state.json
 
 # tmux plugins installed by tpm
 config/tmux/plugins/
+
+# local output of `mise run dot:leaks`
+betterleaks-report.json

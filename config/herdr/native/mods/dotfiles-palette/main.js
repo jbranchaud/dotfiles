@@ -9,7 +9,9 @@ import {
   knownAgents,
   nextCommand,
   notify,
+  panes,
   props,
+  readTextFile,
   run,
   shared,
   spaces,
@@ -18,6 +20,7 @@ import {
 } from 'herdr';
 import {
   collapseOtherTrees,
+  devDirectoryRows,
   launchAgent,
   openWorktreeWorkflow,
   paletteActions,
@@ -25,10 +28,12 @@ import {
   reviewActions,
 } from './actions.js';
 import { visibleLinks } from './links.js';
+import { parseProjectIcons, projectBadge, projectBadgeFill, projectIconsPath } from './project-badge.js';
 import { fileActions, visibleFileRows } from './visible-files.js';
 
 const modes = {
   commands: 'Command palette',
+  'dev-directories': 'Open dev directory',
   spaces: 'Switch workspace',
   agents: 'Switch agent',
   links: 'Visible URLs',
@@ -40,6 +45,21 @@ const modes = {
   'review-scope': 'Choose the review scope',
   'review-branch': 'Review branch with…',
 };
+
+function directoryMatch(query, label) {
+  const path = label.toLowerCase();
+  if (path.split('/').at(-1) === query) return 0;
+  const substring = path.indexOf(query);
+  if (substring >= 0) return substring + 1;
+
+  let end = 0;
+  for (const char of query) {
+    const index = path.indexOf(char, end);
+    if (index === -1) return Infinity;
+    end = index + char.length;
+  }
+  return path.length + end;
+}
 
 function shortcut(row, bindings, mac) {
   if (!row.binding) return [];
@@ -103,22 +123,8 @@ export default class Palette extends View {
     if (checking()) return;
     this.input.focus();
     cx.timer.after(100, () => this.input.focus());
-    if (this.mode === 'links' || this.mode === 'visible-files') {
-      const origin = focused();
-      this.fileOrigin = origin;
-      this.busy = true;
-      cx.spawn(async (cx) => {
-        try {
-          this.visibleRows = this.mode === 'links' ? await visibleLinks() : await visibleFileRows(origin);
-        } catch (error) {
-          this.error = String(error);
-        } finally {
-          this.busy = false;
-          cx.notify();
-        }
-      });
-    }
     this.loadAgents(cx);
+    this.loadVisibleRows(cx);
     cx.spawn(async (cx) => {
       for (;;) {
         const command = await nextCommand();
@@ -158,21 +164,87 @@ export default class Palette extends View {
     });
   }
 
+  loadVisibleRows(cx) {
+    if (this.mode === 'spaces') {
+      // The picker needs one local read per opening, even when Glass isn't the active layout.
+      cx.spawn(async (cx) => {
+        try {
+          this.projectIcons = parseProjectIcons(await readTextFile(projectIconsPath()));
+          if (!this.closed) cx.notify();
+        } catch (error) {
+          console.warn(`Herdr project icons: ${error}`);
+        }
+      });
+      return;
+    }
+    const sources = {
+      'dev-directories': devDirectoryRows,
+      links: visibleLinks,
+      'visible-files': () => visibleFileRows(this.fileOrigin),
+    };
+    if (!Object.hasOwn(sources, this.mode)) return;
+    if (this.mode === 'visible-files') this.fileOrigin = focused();
+    this.busy = true;
+    cx.spawn(async (cx) => {
+      try {
+        this.visibleRows = await sources[this.mode]();
+      } catch (error) {
+        this.loadError = String(error);
+      } finally {
+        this.busy = false;
+        cx.notify();
+      }
+    });
+  }
+
   rows() {
     if (this.prompt) return [];
+    if (this.mode === 'dev-directories') {
+      const query = this.input.value().trim().toLowerCase();
+      if (!query) return this.visibleRows;
+      return this.visibleRows
+        .map((row) => ({ row, score: directoryMatch(query, row.label) }))
+        .filter(({ score }) => Number.isFinite(score))
+        .sort((a, b) => a.score - b.score)
+        .map(({ row }) => row);
+    }
     let rows = this.commandRows;
     const allowed = shared('dotfiles.spaces.focus') && shared('dotfiles.spaces.visible');
     const included = (id) => !allowed || allowed.includes(id);
     if (this.fileSelection) rows = fileActions(this.fileSelection, this.fileOrigin);
     else if (this.mode === 'links' || this.mode === 'visible-files') rows = this.visibleRows;
     else if (this.mode === 'spaces') {
-      rows = spaces()
+      const workspaces = spaces();
+      const spaceByTab = new Map(workspaces.flatMap((space) => space.tabs.map(({ id }) => [id, space.id])));
+      const foldersBySpace = new Map();
+      for (const { tab, cwd } of panes()) {
+        const space = spaceByTab.get(tab);
+        if (space && cwd && !foldersBySpace.has(space)) foldersBySpace.set(space, cwd);
+      }
+      const roots = shared('dotfiles.spaces.roots');
+      const projects = shared('dotfiles.spaces.projects');
+      const colors = shared('space.colors');
+      rows = workspaces
         .filter((space) => included(space.id))
-        .map((space) => ({
-          label: space.name,
-          hint: space.branch || space.machine || '',
-          go: () => run('space.select', { id: space.id }),
-        }));
+        .map((space) => {
+          const cwd = foldersBySpace.get(space.id);
+          const repo = cwd ? projects?.[JSON.stringify([space.machine ?? null, cwd])] : undefined;
+          const project = repo ?? space.name;
+          const iconFolder = space.named && !repo ? cwd : undefined;
+          const folderName = iconFolder
+            ?.split(/[\\/]+/)
+            .filter(Boolean)
+            .at(-1);
+          const icons = this.projectIcons;
+          const override = icons?.get(folderName?.toLowerCase()) ?? icons?.get(project.toLowerCase());
+          const root = repo ? roots?.[space.id] : undefined;
+          return {
+            label: space.name,
+            hint: space.branch || space.machine || '',
+            projectBadge: { project, name: space.name, override, color: colors?.[root] ?? colors?.[space.id] },
+            go: () => run('space.select', { id: space.id }),
+          };
+        });
     } else if (this.mode === 'agents') {
       rows = agents()
         .filter((agent) => included(agent.space))
@@ -276,6 +348,7 @@ export default class Palette extends View {
       this.input.set_value('');
       this.at = 0;
       this.loadAgents(cx);
+      this.loadVisibleRows(cx);
       cx.notify();
     } else if (row.input) this.ask(row, cx);
     else this.perform(row, undefined, cx);
@@ -300,6 +373,7 @@ export default class Palette extends View {
     if (this.actionOnly) return div().size(0);
     const t = theme();
     const rows = this.rows();
+    const error = this.error || this.loadError;
     const selected = Math.min(this.at, rows.length - 1);
     const bindings = this.mode === 'commands' ? keys().filter((binding) => binding.section === 'global') : [];
     const mac = window()?.platform === 'macos';
@@ -328,11 +402,19 @@ export default class Palette extends View {
       )
       .child(Input.new(this.input).h(32).border_1().border_color(t.border).rounded(6).px(8).text_color(t.foreground))
       .when(Boolean(this.prompt), (el) => el.child(div().text_size(12).text_color(t.muted).child(this.prompt.input)))
-      .when(Boolean(this.error), (el) => el.child(div().text_size(12).text_color(t.blocked).child(this.error)))
-      .when(this.mode === 'links' && !this.busy && !this.error && !this.visibleRows.length, (el) =>
+      .when(Boolean(error), (el) => el.child(div().text_size(12).text_color(t.blocked).child(error)))
+      .when(this.mode === 'dev-directories' && !this.busy && !error && !rows.length, (el) =>
+        el.child(
+          div()
+            .text_size(12)
+            .text_color(t.muted)
+            .child(this.visibleRows.length ? 'No matching directories.' : 'No directories found in ~/dev.'),
+        ),
+      )
+      .when(this.mode === 'links' && !this.busy && !error && !this.visibleRows.length, (el) =>
         el.child(div().text_size(12).text_color(t.muted).child('No links are visible in this tab.')),
       )
-      .when(this.mode === 'visible-files' && !this.busy && !this.error && !this.visibleRows.length, (el) =>
+      .when(this.mode === 'visible-files' && !this.busy && !error && !this.visibleRows.length, (el) =>
         el.child(div().text_size(12).text_color(t.muted).child('No existing file paths are visible in this tab.')),
       )
       .when(this.busy, (el) => el.child(div().text_size(12).text_color(t.muted).child('Working…')))
@@ -359,14 +441,17 @@ export default class Palette extends View {
                   .when(index === selected, (el) => el.bg(t.selected))
                   .hover((el) => el.bg(t.hover))
                   .on_click((_e, cx) => this.choose(row, cx))
-                  .when(Boolean(row.program?.icon), (el) =>
+                  .when(Boolean(row.projectBadge), (el) =>
+                    el.child(projectBadge({ ...row.projectBadge, fill: projectBadgeFill(t, row.projectBadge.color) })),
+                  )
+                  .when(!row.projectBadge && Boolean(row.program?.icon), (el) =>
                     el.child(
                       row.program.tint
                         ? svg(row.program.icon).size(13).text_color(t.foreground)
                         : image(row.program.icon).size(13),
                     ),
                   )
-                  .when(!row.program?.icon, (el) =>
+                  .when(!row.projectBadge && !row.program?.icon, (el) =>
                     el.child(
                       svg(`mods/workspace-chrome/${row.icon || 'terminal'}.svg`)
                         .size(13)

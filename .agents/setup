@@ -16,7 +16,7 @@ step() {
 }
 
 install_apt_packages() {
-  # figlet prints the banner at the end of `task ci:run`.
+  # figlet prints the banner at the end of `mise run ci:run`.
   if ! dpkg -s figlet >/dev/null 2>&1; then
     sudo apt-get update -qq
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq figlet
@@ -39,6 +39,19 @@ persist_path() {
 # dotfiles: mise toolchain
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 EOF
+  fi
+}
+
+migrate_arbitre_pin() {
+  local project=github.com/jdx/jactionlint pins
+  pins=$(mise packslip pins --json)
+  # arbitre v3 kept the GitHub repository ID but moved to release-v3.yaml.
+  # Reset only the known old pin; mise.lock still verifies the new signer.
+  if jq -e --arg project "$project" '.[$project] |
+    .forge.repository_id == "1404951382" and
+    .signer == "https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
+  ' >/dev/null <<<"$pins"; then
+    mise packslip forget "$project"
   fi
 }
 
@@ -70,7 +83,7 @@ write_agent_guidance() {
 # dotfiles orb notes
 
 - `.agents/setup` installed the mise toolchain from `mise.lock`, plus `nvim` and `herdr` from `config/mise/mise.lock`. The dotfiles are not applied to `$HOME`.
-- Ghostty is a GUI app with no Linux build here, so skip its step: `hk check --all --skip-step ghostty`. `task ci:run` fails on that step.
+- Ghostty is a GUI app with no Linux build here, so skip its step: `hk check --all --skip-step ghostty`. `mise run ci:run` fails on that step.
 EOF
   fi
 }
@@ -82,6 +95,7 @@ step "apt packages" install_apt_packages
 step "mise" install_mise
 step "persist PATH" persist_path
 step "mise trust" mise trust --quiet .
+step "arbitre signer migration" migrate_arbitre_pin
 # --locked installs the versions and checksums of mise.lock and needs no
 # GitHub API token. The postinstall hook installs the hk Git hooks.
 step "mise install" mise install --locked

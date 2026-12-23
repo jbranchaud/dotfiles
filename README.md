@@ -35,11 +35,13 @@ The goal is to have all dependencies for the config automatically installed with
 the setup script. More details can be found by reading the following files:
 
 - [setup.sh](./setup.sh)
-- [Taskfile.dist.yml](./Taskfile.dist.yml)
+- [mise.toml](./mise.toml) — tools, dotfile links, and entry points
+- [taskfiles/](./taskfiles/) — grouped mise tasks and ordered workflows
+- [mise-tasks/](./mise-tasks/) — executable tasks organized by namespace
 
-> [!NOTE]
-> The setup script relies on [Taskfile](https://taskfile.dev)! A modern alternative to `make`
-> There are still some steps that have not been migrated, but will be soon
+Run `mise tasks` to list tasks. Use `mise run <task> --help` for options.
+For example, `mise run vmpal:fresh-install --target ubuntu` tests a fresh
+install in a [disposable VMPal clone](./docs/vmpal.md).
 
 Gotchas for NeoVim setup:
 
@@ -73,6 +75,12 @@ cd dotfiles
 ./setup.sh
 ```
 
+Run setup as your normal user with administrator access. On a fresh
+Omarchy image, setup runs the distribution updater before installing
+packages and moves conflicting config directories into `~/dotfiles-backup.*`.
+GitHub CLI extensions require a login. After `gh auth login`, run
+`mise run gh:sync`. See [post-install steps](docs/post_install.md).
+
 ## Synchronizing
 
 The dotfiles get updated often, and with that some new tools and configurations might be added.
@@ -81,7 +89,7 @@ In order to keep the dotfiles up to date, I recommend running the following:
 
 ```bash
 git pull # get latest
-task sync # installs/updates tools and symlinks new configs
+mise run sync # installs/updates tools and symlinks new configs
 ```
 
 > [!IMPORTANT]

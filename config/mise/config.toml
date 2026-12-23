@@ -55,7 +55,7 @@ bat = "latest"                              # modern `cat` with syntax highlight
 bun = "latest"                              # faster JS runtime
 cargo-binstall = "latest"                   # use pre-compiled binaries for rust tools (instead of compiling from source)
 choose = "latest"                           # A human-friendly and fast alternative to cut and (sometimes) awk
-betterleaks = "1.9.0"                       # secret scanning with contextual filtering; pin v1 CLI until v2 migration
+betterleaks = "2.0.3"                       # secret scanning with contextual filtering
 codex = "latest"                            # codex agent for AI assisted coding
 colima = "latest"                           # container runtime for macOS and linux
 delta = "latest"                            # nicer git diffs
@@ -82,13 +82,11 @@ node = "26.13.1"                            # node javascript runtime
 pi = "latest"                               # customizable ai agent
 "aqua:jdx/pitchfork" = "latest"             # run multiple commands in parallel, with a nice UI
 python = "3.14"                             # Python programming language (3.15 blocked: pyyaml has no cp315 wheels)
-resvg = "latest"                            # svg rendering library and CLI tool (used by yazi)
 ripgrep = "latest"                          # modern `grep`
 rust = "1"                                  # Rust programming language
 slsa-verifier = "latest"                    # security: verify SLSA provenance
 starship = "latest"                         # command prompt styling
 stylua = "latest"                           # formatter for lua
-task = "latest"                             # run tasks (modern make alternative)
 television = "latest"                       # fancy fuzzy finder with shell integration and "channels"
 tree-sitter = "latest"                      # parser generator required by nvim-treesitter
 typos = "latest"                            # type checker alternative to codespell
@@ -104,17 +102,26 @@ zoxide = "latest"                           # a modern version of autojump
 # On version bumps, verify the microsoft1es publisher, registry signatures, official
 # source tag, tarball integrity/contents, and aube audit before replacing these exact
 # versions. Remove the exclusions once trusted-publisher or SLSA provenance returns.
-"npm:@playwright/mcp" = { version = "0.0.87", trust_policy_excludes = [
+"npm:@playwright/mcp" = { version = "0.0.88", trust_policy_excludes = [
   "@playwright/mcp@0.0.80",
   "playwright@1.63.0-alpha-2026-08-31",
   "playwright-core@1.63.0-alpha-2026-08-31",
 ] }
 "npm:chrome-devtools-mcp" = "latest"
 "github:dkarter/ink" = "latest"
-"npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }
 hk = { version = "2.13.0", workflow = "release.yml" }
 "packslip:github.com/dkarter/tui-shot" = "latest"
 amp = "latest"
+
+# Yazi SVG previews; upstream has no Linux ARM build.
+[tools.resvg]
+version = "latest"
+os = ["linux/x64", "macos"]
+
+[tools."npm:@opencode/cli"]
+version = "latest"
+allow_builds = ["@opencode/cli"]
+auto_update = true
 
 # Like lolcat, but written in Rust and with more features.
 # Upstream only publishes binaries for these OS/architecture combinations.
@@ -153,8 +160,36 @@ allow_builds = false
 # absolute path if needed), and set OPENCODE_BROWSER_AUTO_UPDATE = "off" in
 # the MCP's environment so Mise stays in charge of updates.
 [tools."npm:@opencode/browse"]
-version = "0.4.0"
+version = "0.5.1"
 allow_low_downloads = true
+
+# Debian already installs op from 1Password's signed APT repository.
+# The cask API publishes ZIP checksums; the downloads come from AgileBits.
+# this is intentionally not using the aqua backend to reduce supply chain risk, since the 1Password CLI is a security-sensitive tool.
+[tools."http:1password-cli"]
+version = "latest"
+os = ["macos/x64", "macos/arm64"]
+url = 'https://cache.agilebits.com/dist/1P/op2/pkg/v{{ version }}/op_darwin_{{ arch(x64="amd64") }}_v{{ version }}.zip'
+version_list_url = "https://formulae.brew.sh/api/cask/1password-cli.json"
+version_json_path = ".version"
+# Use the publisher's release date for Mise's release-age policy.
+version_date_url = "https://releases.1password.com/developers/cli/index.xml"
+version_date_expr = '''
+let release = split(body, "<title>1Password CLI " + versions[0] + "</title>", 2)[1];
+let published = split(split(release, "<pubDate>", 2)[1], "</pubDate>", 2)[0];
+[[versions[0], date(published, "Mon, 02 Jan 2006 15:04:05 -0700").Format("2006-01-02T15:04:05Z07:00")]]
+'''
+checksum_url = "https://formulae.brew.sh/api/cask/1password-cli.json"
+checksum_expr = '''
+let cask = fromJSON(body);
+"sha256:" + (cask.url == url ? cask.sha256 : filter(values(cask.variations), { #.url == url })[0].sha256)
+'''
+postinstall = '''
+# The standalone binary has no stapled notarization ticket; check with Apple.
+/usr/bin/codesign --verify --strict --all-architectures --check-notarization \
+  -R='notarized and anchor apple generic and certificate leaf[subject.OU] = "2BUA8C4S2C"' \
+  "$MISE_TOOL_INSTALL_PATH/op"
+'''
 
 # allow specific asdf plugins when there's no other option
 # docs: https://mise.jdx.dev/dev-tools/aliases.html
@@ -171,6 +206,8 @@ npx = "aubx"
 postinstall = 'bash "$HOME/.config/nvim/mason-reinstall-python-packages.sh"'
 
 [settings]
+# Use the same Linux OTP build as the cross-platform lockfile.
+erlang.precompiled_os = "ubuntu-24.04"
 # needed to enable ruby gems install
 experimental = true
 disable_backends = ["asdf"]

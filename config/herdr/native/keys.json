@@ -17,7 +17,9 @@
     "cmd-shift-l": "layout.switch",
     "cmd-n": "space.new",
     "cmd-shift-n": "space.new",
+    "cmd-o": "mod.open:dotfiles-dev-directory-picker",
     "cmd-p": "mod.open:dotfiles-workspace-picker",
+    "cmd-j": "mod.open:dotfiles-workspace-picker",
     "cmd-alt-p": "mod.open:dotfiles-agent-picker",
     "cmd-shift-p": "mod.open:dotfiles-palette",
     "cmd-u": "mod.open:dotfiles-links",
@@ -112,6 +114,15 @@
     "ctrl-z d": "window.close",
     "ctrl-z s": "app.settings",
     "ctrl-z ?": "app.help"
+  },
+  "layout:dotfiles-glass": {
+    "cmd-l": "mod.open:dotfiles-last-workspace"
+  },
+  "layout:terminals-focus": {
+    "cmd-l": "mod.open:dotfiles-last-workspace"
+  },
+  "layout:dotfiles-agent-board": {
+    "cmd-l": "mod.open:dotfiles-last-workspace"
   },
   "mod:dotfiles-palette": {
     "ctrl-a": "dotfiles-palette.file-actions",
