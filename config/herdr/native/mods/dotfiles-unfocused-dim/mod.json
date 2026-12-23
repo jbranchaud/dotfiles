@@ -1,0 +1,10 @@
+{
+  "place": "none",
+  "overlay": {
+    "kind": "window",
+    "frame": "none",
+    "key": "dotfiles-unfocused-dim",
+    "keep": true,
+    "at": { "x": 0, "y": 0 }
+  }
+}

@@ -23,6 +23,11 @@ TUI navigator when both the TUI and native terminal environments are present.
   On first use, Herdr makes a personal copy of the main layout for this setting.
   This layout gives the terminal and window chrome a shared background and
   keeps tab shapes visible without hovering.
+- Unfocused dim: `dotfiles-unfocused-dim` dims and mutes the window while it
+  lacks OS focus, like Ghostty's `unfocused-dim` shader (no true grayscale:
+  GPUI has no backdrop filters). Tune `VEIL_COLOR` / `VEIL_OPACITY` in its
+  `main.js`. It runs in a kept window overlay; enable it once per machine
+  with `herdr-app do mod.open --name dotfiles-unfocused-dim` (again toggles off).
 - `Cmd+Shift+.`: open Vellum in the focused terminal's working directory.
   Enter inserts the selected `@path` at the cursor without submitting it.
 - `Ctrl+Z`, then `Shift+I`: open a Vellum pane picker for the current tab.
